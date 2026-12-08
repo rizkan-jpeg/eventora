@@ -1,0 +1,23 @@
+/* Eventora identity: night ink, coral signal, lilac accent, chunky grotesque. */
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+
+    --color-paper: #f2f0eb;
+    --color-surface: #ffffff;
+    --color-ink: #121118;
+    --color-muted: #6b6873;
+    --color-line: #e2dfd8;
+    --color-brand: #e8472b;
+    --color-brand-ink: #ffffff;
+    --color-side: #121118;
+    --color-side-ink: #f1eef8;
+    --color-lilac: #c9b8ff;
+    --color-night: #0b0a10;
+    --color-ok: #1f7a4d;
+    --color-warn: #a55f00;
+    --color-danger: #b3261e;
+
+    --radius-ui: 999px;
+    --radius-panel: 20px;
+}

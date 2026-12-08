@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+@import './theme.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* Starter-kit primitives. Colours come only from theme.css tokens, so each project re-skins by editing theme.css. */
+@layer base {
+    html { -webkit-font-smoothing: antialiased; }
+    body { @apply bg-paper text-ink font-sans; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+}
+
+@layer components {
+    .btn { @apply inline-flex items-center justify-center gap-2 rounded-[var(--radius-ui)] px-4 py-2.5 text-sm font-semibold transition duration-150 disabled:opacity-50; }
+    .btn-primary { @apply bg-brand text-brand-ink hover:brightness-110; }
+    .btn-ghost { @apply border border-line bg-surface text-ink hover:border-ink/40; }
+    .btn-danger { @apply text-danger hover:bg-danger/10; }
+    .btn-sm { @apply px-3 py-1.5 text-xs; }
+
+    .input { @apply block w-full rounded-[var(--radius-ui)] border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-muted/70 transition focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20; }
+    .label { @apply mb-1.5 block text-[13px] font-medium text-ink; }
+    .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-muted; }
+
+    .panel { @apply rounded-[var(--radius-panel)] border border-line bg-surface; }
+    .table { @apply w-full text-left text-sm; }
+    .table th { @apply border-b border-line px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-muted; }
+    .table td { @apply border-b border-line/70 px-4 py-3.5 align-middle; }
+    .table tr:last-child td { @apply border-b-0; }
+    .table tbody tr { @apply transition-colors hover:bg-paper/60; }
+
+    .nav-link { @apply flex items-center gap-3 rounded-[var(--radius-ui)] px-3 py-2 text-sm text-side-ink/70 transition hover:bg-side-ink/5 hover:text-side-ink; }
+    .nav-link.is-active { @apply bg-side-ink/10 font-medium text-side-ink; }
+
+    .fade-up { animation: fade-up .5s cubic-bezier(.2,.7,.2,1) both; }
+}
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } }
+
+/* Eventora: pill controls, but multi-line fields keep a soft rectangle. */
+textarea.input { border-radius: 14px; }
+.input { padding-left: 1rem; padding-right: 1rem; }
